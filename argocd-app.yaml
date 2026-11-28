@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application                    # the new object type Argo CD added to Kubernetes
+metadata:
+  name: interest-service
+  namespace: argocd
+spec:
+  project: default
+  source:                            # WHERE the wish list lives
+    repoURL: https://github.com/michellezengau/interest-service-config.git
+    targetRevision: main
+    path: deploy
+  destination:                       # WHERE to make it true
+    server: https://kubernetes.default.svc   # "this same cluster"
+    namespace: interest-service
+  syncPolicy:
+    automated:                       # apply changes automatically
+      prune: true                    # remove things deleted from Git
+      selfHeal: true                 # undo manual changes
+    syncOptions:
+      - CreateNamespace=true         # create the interest-service namespace if needed

@@ -5,4 +5,4 @@ resources:
   - service.yaml
 images:
   - name: ghcr.io/michellezengau/interest-service
-    digest: sha256:ad3ba76774d6261c0793dcb0df48dab31a3e08d1711332ec991e986c6366ad38
+    digest: sha256:abbcef2af33646b16fc64efddc0efb3583f75515da675928dbe7c852214eb828
